@@ -69,12 +69,31 @@ a[href*="emergent"] {
   font-weight: 500;
 }
 
+.relax-game button {
+  transition: all 0.2s ease;
+}
+
 .relax-game button:hover {
   opacity: 0.9;
+  transform: translateY(-1px);
 }
 
 .relax-game button.primary:hover {
   opacity: 1;
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(110, 168, 255, 0.4);
+}
+
+.relax-game button:active {
+  transform: translateY(0);
+}
+
+.relax-game input[type='range'] {
+  transition: all 0.2s ease;
+}
+
+.relax-game input[type='range']:hover {
   filter: brightness(1.1);
 }
 
