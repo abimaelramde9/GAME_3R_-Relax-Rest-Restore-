@@ -266,16 +266,52 @@ const RelaxGame = () => {
       lastTimeRef.current = t;
 
       bubblesRef.current.forEach(b => b.update(dt));
-      const phase = breathing(dt);
-      setCurrentPhase(phase);
+      const breathData = breathing(dt);
+      setCurrentPhase(breathData.phase);
+      setBreathProgress(breathData.progress);
+      setBreathCircleScale(breathData.scale);
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       bubblesRef.current.forEach(b => b.draw(ctx));
 
-      if (phase) {
-        ctx.fillStyle = 'rgba(255,255,255,0.8)';
-        ctx.font = '600 24px system-ui';
-        ctx.fillText(phase, 18, 36);
+      // Dessiner le cercle de respiration au centre
+      if (breathData.phase) {
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const baseRadius = 80;
+        const currentRadius = baseRadius + (breathData.scale * 60);
+        
+        // Cercle extérieur avec gradient
+        const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, currentRadius);
+        gradient.addColorStop(0, 'rgba(110, 168, 255, 0.3)');
+        gradient.addColorStop(0.7, 'rgba(110, 168, 255, 0.15)');
+        gradient.addColorStop(1, 'rgba(110, 168, 255, 0)');
+        
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, currentRadius, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Cercle intérieur
+        ctx.strokeStyle = 'rgba(110, 168, 255, 0.5)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, currentRadius * 0.85, 0, Math.PI * 2);
+        ctx.stroke();
+        
+        // Texte de phase au centre
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.font = '600 28px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(breathData.phase, centerX, centerY);
+        
+        // Texte en haut à gauche (petit rappel)
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.font = '600 20px system-ui';
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.fillText(breathData.phase, 18, 36);
       }
 
       requestAnimationFrame(loop);
