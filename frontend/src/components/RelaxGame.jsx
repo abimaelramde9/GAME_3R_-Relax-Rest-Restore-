@@ -11,7 +11,7 @@ class Bubble {
     this.x = Math.random() * this.canvasWidth;
     this.y = this.canvasHeight + 60;
     this.r = 16 + Math.random() * 36;
-    this.speed = 20 + Math.random() * 50;
+    this.speed = 40 + Math.random() * 80; // Plus rapide
     this.hue = Math.random() * 360;
     this.alpha = 0.65;
     this.wobble = Math.random() * Math.PI * 2;
