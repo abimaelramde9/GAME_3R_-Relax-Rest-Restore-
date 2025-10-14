@@ -177,7 +177,7 @@ const RelaxGame = () => {
   }, [handleSpaceKey]);
 
   const breathing = useCallback((dt) => {
-    if (breathMode === 'off') return null;
+    if (breathMode === 'off') return { phase: null, progress: 0, scale: 0 };
     
     const modes = {
       '4-4-4': [4, 4, 4],
@@ -195,7 +195,19 @@ const RelaxGame = () => {
       breathPhaseRef.current = (breathPhaseRef.current + 1) % times.length;
     }
     
-    return phases[breathPhaseRef.current];
+    const progress = breathTRef.current / times[breathPhaseRef.current];
+    let scale = 0;
+    
+    // Animation du cercle de respiration
+    if (phases[breathPhaseRef.current] === 'Inspire') {
+      scale = progress; // Grandit de 0 à 1
+    } else if (phases[breathPhaseRef.current] === 'Garde') {
+      scale = 1; // Reste à 1
+    } else if (phases[breathPhaseRef.current] === 'Expire') {
+      scale = 1 - progress; // Diminue de 1 à 0
+    }
+    
+    return { phase: phases[breathPhaseRef.current], progress, scale };
   }, [breathMode]);
 
   useEffect(() => {
