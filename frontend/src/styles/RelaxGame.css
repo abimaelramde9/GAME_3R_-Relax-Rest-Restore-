@@ -9,6 +9,15 @@
   --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
+/* Cacher le logo Emergent */
+[aria-label*="Made with"],
+[alt*="Made with"],
+a[href*="emergent"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
 .relax-game {
   position: fixed;
   top: 0;
