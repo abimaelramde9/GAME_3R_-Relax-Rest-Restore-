@@ -71,6 +71,8 @@ const RelaxGame = () => {
   const [volume, setVolume] = useState(0.4);
   const [breathMode, setBreathMode] = useState('off');
   const [currentPhase, setCurrentPhase] = useState(null);
+  const [breathProgress, setBreathProgress] = useState(0);
+  const [breathCircleScale, setBreathCircleScale] = useState(0);
 
   const ensureAudio = useCallback(() => {
     if (audioContextRef.current) return;
